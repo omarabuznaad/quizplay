@@ -1,0 +1,51 @@
+﻿@model quizplay3.Models.CodeOrderingSnippet
+
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 700px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0 border-top border-danger border-5">
+            @* هيدر تنبيهي باللون الأحمر *@
+            <div class="debug-header text-center" style="background-color: #dc3545;">
+                <h2><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h2>
+                <p class="text-white-50 mb-0">This action cannot be undone</p>
+            </div>
+
+            <div class="debug-body p-4 bg-white text-center">
+                <div class="mb-4">
+                    <i class="fas fa-trash-alt fa-4x text-danger opacity-25 mb-3"></i>
+                    <h4 class="text-secondary">Are you sure you want to delete this challenge?</h4>
+                </div>
+
+                @* عرض تفاصيل العنصر المراد حذفه *@
+                <div class="text-start bg-light p-4 rounded-3 mb-4 border">
+                    <div class="mb-2">
+                        <span class="badge bg-secondary">Challenge ID: #@Model.Id</span>
+                    </div>
+                    <h5 class="fw-bold text-primary mb-3">@Model.Title</h5>
+
+                    <div class="code-preview shadow-sm rounded overflow-hidden">
+                        <div class="bg-dark text-white-50 px-3 py-1 small">Code Preview</div>
+                        <pre class="bg-dark text-info p-3 mb-0" style="font-size: 0.85rem; font-family: 'Consolas', monospace;">@string.Join("\n", Model.Lines)</pre>
+                    </div>
+                </div>
+
+                @* أزرار التأكيد *@
+                <form asp-action="DeleteCodeOrdering" method="post" class="d-flex justify-content-center gap-3 mt-4">
+                    <input type="hidden" asp-for="Id" />
+
+                    <a asp-action="ListCodeOrdering" class="btn btn-outline-secondary px-5 fw-bold" style="border-radius: 30px;">
+                        <i class="fas fa-times me-1"></i> Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-danger px-5 fw-bold shadow-sm" style="border-radius: 30px;">
+                        <i class="fas fa-trash-alt me-1"></i> Confirm Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

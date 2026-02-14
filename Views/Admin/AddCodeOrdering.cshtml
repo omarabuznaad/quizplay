@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["Title"] = "Admin - Add Question";
+}
+
+<style>
+    /* تنسيق حاوية الأدمن لتبدأ تحت الهيدر */
+    .admin-container {
+        padding-top: 150px;
+        padding-bottom: 50px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .admin-card {
+        background: #ffffff;
+        border-radius: 15px;
+        border: 1px solid #eef2f7;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .admin-card-header {
+        background: #0d6efd;
+        color: white;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .admin-card-header h2 {
+            font-size: 1.4rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+    .admin-card-body {
+        padding: 30px;
+    }
+
+    /* تنسيق حقول الإدخال */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #f1f5f9;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+        .form-control-custom:focus {
+            border-color: #0d6efd;
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+
+    /* ملاحظة ذكية للمستخدم */
+    .helper-text {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-top: 5px;
+    }
+
+    /* زر الإضافة */
+    .btn-submit-admin {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 8px;
+        font-weight: 700;
+        width: 100%;
+        transition: 0.3s;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .btn-submit-admin:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
+        }
+</style>
+
+<div class="container admin-container">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <i class="fas fa-plus-circle fa-lg"></i>
+            <h2>Add Code Ordering Question</h2>
+        </div>
+
+        <div class="admin-card-body">
+            <form asp-action="AddCodeOrdering" method="post">
+
+                <div class="form-group">
+                    <label class="form-label">Question Title</label>
+                    <input name="Title" class="form-control-custom" placeholder="e.g., Arrange the C# Loop logic" required />
+                    <p class="helper-text">Enter a short, descriptive title for the challenge.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Code Lines</label>
+                    <textarea name="RawLines" rows="8" class="form-control-custom"
+                              placeholder="Line 1&#10;Line 2&#10;Line 3" required
+                              style="font-family: 'Cascadia Code', monospace; resize: vertical;"></textarea>
+                    <div class="helper-text">
+                        <strong>Tip:</strong> Write each line of code on a <u>new row</u>.
+                        The system will automatically shuffle them for the user.
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-submit-admin">
+                        <i class="fas fa-save"></i> Save Question
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="card-footer bg-light text-center py-3">
+            <a asp-action="Index" class="text-muted small text-decoration-none">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>

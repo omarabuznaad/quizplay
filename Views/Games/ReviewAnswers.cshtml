@@ -1,0 +1,149 @@
+﻿@model List<UserAnswer>
+
+@{
+    // Show only items that are either correct or have a student answer
+    var filtered = Model?.Where(a => a.IsCorrect || !string.IsNullOrWhiteSpace(a.SelectedOption)).ToList();
+}
+
+<div class="container-fluid" style="padding-top:150px; padding-bottom:100px; background-color:#f4f7fa; min-height:100vh;">
+    <div class="max-width-container" style="max-width:1100px; margin:auto;">
+
+        <div class="trace-card shadow-lg border-0">
+            <!-- Header -->
+            <div class="debug-header d-flex justify-content-between align-items-center px-4">
+                <h2 class="mb-0"> Review Your Answers</h2>
+                <a asp-controller="Games" asp-action="StartGame" class="text-primary text-decoration-none small fw-bold">
+                    <i class="fas fa-chevron-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Body -->
+            <div class="debug-body p-0">
+                @if (filtered != null && filtered.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" style="vertical-align: middle;">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4 py-3 text-primary" style="width:50%;">Correct Answer</th>
+                                    <th class="py-3 text-primary" style="width:25%;">Student Answer</th>
+                                    <th class="pe-4 py-3 text-center text-primary" style="width:25%;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var answer in filtered)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="code-preview-box">
+                                                <pre class="code-dark p-3 rounded mb-0 small"
+                                                     style="max-height:160px; overflow-y:auto; font-family:'Consolas', monospace;">
+        @Html.Raw(string.IsNullOrWhiteSpace(answer.CorrectOption) ? answer.QuestionText : answer.CorrectOption)
+                            </pre>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div class="code-preview-box">
+                                                <pre class="code-dark p-3 rounded mb-0 small text-wrap"
+                                                     style="max-height:160px; overflow-y:auto; font-family:'Consolas', monospace;">
+        @Html.Raw(string.IsNullOrWhiteSpace(answer.SelectedOption) ? "—" : answer.SelectedOption)
+                            </pre>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <div>
+                                                @if (answer.IsCorrect)
+                                                {
+                                                    <span class="badge bg-success">Correct</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Incorrect</span>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning text-center m-4">
+                        No student submissions to display.
+                    </div>
+                }
+            </div>
+
+            <!-- Footer -->
+            <div class="card-footer bg-white border-0 py-3 ps-4">
+                <a asp-controller="Games" asp-action="StartGame" class="text-primary text-decoration-none small fw-bold">
+                    <i class="fas fa-chevron-left me-1"></i> Back to Dashboard
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Keep page light, but make only the code preview area dark */
+    .trace-card {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid #e6e9ee;
+    }
+
+    .debug-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    /* Dark code preview only */
+    .code-dark {
+        background: linear-gradient(180deg,#0b0f14,#071018);
+        color: #e6eef8;
+        border: 1px solid rgba(255,255,255,0.03);
+        white-space: pre-line;
+    }
+
+    .code-preview-box {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        .code-preview-box pre::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .code-preview-box pre::-webkit-scrollbar-thumb {
+            background: #2b3948;
+            border-radius: 10px;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.5rem;
+    }
+
+    .text-success {
+        color: #198754 !important;
+    }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

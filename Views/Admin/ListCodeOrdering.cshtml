@@ -1,0 +1,129 @@
+﻿@model IEnumerable<quizplay3.Models.CodeOrderingSnippet>
+
+@* الحاوية بتصميم متناسق مع مسافة علوية *@
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 1100px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0 bg-white rounded-3 overflow-hidden">
+            @* الهيدر باللون الأزرق الخاص بالمشروع *@
+            <div class="debug-header d-flex justify-content-between align-items-center px-4 py-3 bg-primary text-white">
+                <h2 class="mb-0 h4"><i class="fas fa-list-ol me-2"></i>Code Ordering Questions</h2>
+                <a asp-action="AddCodeOrdering" class="btn btn-light btn-sm fw-bold text-primary shadow-sm">
+                    <i class="fas fa-plus me-1"></i> Add New Question
+                </a>
+            </div>
+
+            <div class="debug-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="vertical-align: middle;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4 py-3 text-primary" style="width: 30%;">Question Details</th>
+                                <th class="py-3 text-primary" style="width: 50%;">Code Lines (Correct Order)</th>
+                                <th class="pe-4 py-3 text-center text-primary" style="width: 20%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    @* عنوان السؤال *@
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 250px;">@item.Title</div>
+                                        <span class="badge bg-light text-secondary border mt-1">ID: #@item.Id</span>
+                                    </td>
+
+                                    @* قائمة الأسطر بشكل أنيق *@
+                                    <td>
+                                        <div class="code-preview-list py-2">
+                                            @if (item.Lines != null && item.Lines.Any())
+                                            {
+                                                @foreach (var line in item.Lines)
+                                                {
+                                                    <div class="small mb-1 font-monospace text-secondary border-start border-primary ps-2 py-1 shadow-sm"
+                                                         style="background: #ffffff; border-width: 3px !important; font-size: 0.8rem;">
+                                                        @line
+                                                    </div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small italic">No lines defined for this snippet.</span>
+                                            }
+                                        </div>
+                                    </td>
+
+                                    @* أزرار التحكم *@
+                                    <td class="pe-4 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            @* زر التعديل *@
+                                            <a asp-action="EditCodeOrdering" asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary shadow-sm px-3" title="Edit">
+                                                <i class="fas fa-edit me-1"></i> Edit
+                                            </a>
+
+                                            @* زر الحذف *@
+                                            <a asp-action="DeleteCodeOrdering" asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-danger shadow-sm px-3" title="Delete Confirmation">
+                                                <i class="fas fa-trash-alt me-1"></i> Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @* تذييل البطاقة *@
+            <div class="card-footer bg-light border-0 py-3 ps-4">
+                <a asp-action="Index" class="text-primary text-decoration-none small fw-bold">
+                    <i class="fas fa-chevron-left me-1"></i> Back to Admin Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table thead th {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    .code-preview-list {
+        max-width: 500px;
+    }
+
+    .font-monospace {
+        font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+
+    .btn-sm {
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+
+    .btn-outline-primary:hover, .btn-outline-danger:hover {
+        transform: translateY(-2px);
+        transition: transform 0.2s ease;
+    }
+
+    /* منع التفاف النص الطويل في الجدول */
+    .table td {
+        white-space: normal;
+        word-break: break-word;
+    }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

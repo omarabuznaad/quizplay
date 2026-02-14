@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+@* الحاوية بتصميم متناسق مع الألعاب *@
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 1200px; margin: auto;">
+
+        <div class="trace-card mb-5">
+            <div class="debug-header text-center">
+                <h2><i class="fas fa-user-shield me-2"></i>Admin Control Panel</h2>
+                <p class="text-white-50 mb-0">Manage your game challenges and content</p>
+            </div>
+
+            <div class="debug-body p-5">
+                <div class="row g-4">
+
+                    @* قسم الـ Code Ordering *@
+                    <div class="col-md-3">
+                        <div class="admin-category-card p-4 border rounded shadow-sm bg-white h-100">
+                            <div class="text-center mb-3">
+                                <div class="icon-circle bg-primary text-white mb-2">
+                                    <i class="fas fa-sort-amount-down fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Code Ordering</h4>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-action="AddCodeOrdering" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus me-1"></i> Add New</a>
+                                <a asp-action="ListCodeOrdering" class="btn btn-primary btn-sm"><i class="fas fa-list me-1"></i> List / Edit / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* قسم الـ Debugging *@
+                    <div class="col-md-3">
+                        <div class="admin-category-card p-4 border rounded shadow-sm bg-white h-100">
+                            <div class="text-center mb-3">
+                                <div class="icon-circle bg-danger text-white mb-2">
+                                    <i class="fas fa-bug fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Debugging</h4>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-action="AddDebugging" class="btn btn-outline-danger btn-sm"><i class="fas fa-plus me-1"></i> Add New</a>
+                                <a asp-action="ListDebugging" class="btn btn-danger btn-sm"><i class="fas fa-list me-1"></i> List / Edit / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* قسم الـ Trace Output *@
+                    <div class="col-md-3">
+                        <div class="admin-category-card p-4 border rounded shadow-sm bg-white h-100">
+                            <div class="text-center mb-3">
+                                <div class="icon-circle bg-success text-white mb-2">
+                                    <i class="fas fa-terminal fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Trace Output</h4>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-action="AddTraceOutputChallenge" class="btn btn-outline-success btn-sm"><i class="fas fa-plus me-1"></i> Add New</a>
+                                <a asp-action="ListTraceOutputChallenge" class="btn btn-success btn-sm"><i class="fas fa-list me-1"></i> List / Edit / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* قسم العملاء (Users) *@
+                    <div class="col-md-3">
+                        <div class="admin-category-card p-4 border rounded shadow-sm bg-white h-100">
+                            <div class="text-center mb-3">
+                                <div class="icon-circle bg-warning text-white mb-2">
+                                    <i class="fas fa-users fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Users</h4>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-action="ListUsers" class="btn btn-warning btn-sm"><i class="fas fa-list me-1"></i> Manage Users</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                @* زر العودة للقائمة الرئيسية *@
+                <div class="text-center mt-5 pt-4 border-top">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary px-4">
+                        <i class="fas fa-home me-2"></i>Back to Main Site
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .admin-category-card {
+        transition: transform 0.3s ease;
+        border-top: 5px solid transparent !important;
+    }
+
+        .admin-category-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .col-md-4:nth-child(1) .admin-category-card {
+        border-top-color: #0d6efd !important;
+    }
+
+    .col-md-4:nth-child(2) .admin-category-card {
+        border-top-color: #dc3545 !important;
+    }
+
+    .col-md-4:nth-child(3) .admin-category-card {
+        border-top-color: #198754 !important;
+    }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

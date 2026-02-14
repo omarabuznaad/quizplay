@@ -1,0 +1,88 @@
+﻿@using quizplay3.Models
+@model List<TraceOutputChallenge>
+
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 800px; margin: auto;">
+        
+        <form asp-action="SubmitTraceGame" method="post" id="quizForm">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                @* كل سؤال نضعه في "QuestionStep" ونخفيه إلا الأول *@
+                <div class="question-step" id="step-@i" style="@(i == 0 ? "" : "display:none;")">
+                    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                        <div class="card-header p-3 bg-primary text-white d-flex justify-content-between">
+                            <h5 class="mb-0">Question @(i + 1) of @Model.Count</h5>
+                            <span class="badge bg-light text-primary">Score: <span id="currentScore">@i</span>/@Model.Count</span>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">@Model[i].Title</h5>
+                            <pre class="p-3 bg-dark text-info rounded-3 mb-4 shadow-sm" style="font-family: 'Consolas', monospace; min-height: 120px;">@Model[i].Code</pre>
+
+                            <div class="form-group">
+                                <label class="form-label small fw-bold text-muted">Your Answer:</label>
+                                <input type="text" name="userAnswers[@Model[i].Id]" id="input-@i" class="form-control form-control-lg border-2" placeholder="Type output here..." autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-white p-3 text-end">
+                            @if (i < Model.Count - 1)
+                            {
+                                <button type="button" class="btn btn-primary px-5 rounded-pill fw-bold" onclick="nextStep(@i)">
+                                    Next Question <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-success px-5 rounded-pill fw-bold">
+                                    Show My Final Result <i class="fas fa-flag-checkered ms-2"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        function nextStep(currentIndex) {
+            // التأكد أن المستخدم كتب شيئاً قبل الانتقال
+            const currentInput = document.getElementById('input-' + currentIndex);
+            if (currentInput.value.trim() === "") {
+                alert("Please enter an answer first!");
+                return;
+            }
+
+            // إخفاء السؤال الحالي
+            document.getElementById('step-' + currentIndex).style.display = 'none';
+            
+            // إظهار السؤال التالي
+            const nextIndex = currentIndex + 1;
+            const nextStepDiv = document.getElementById('step-' + nextIndex);
+            if (nextStepDiv) {
+                nextStepDiv.style.display = 'block';
+                // وضع المؤشر تلقائياً في خانة الإجابة التالية
+                document.getElementById('input-' + nextIndex).focus();
+            }
+        }
+
+        // لمنع إرسال الفورم بالضغط على Enter بالخطأ قبل إنهاء الـ 10 أسئلة
+        document.getElementById('quizForm').onkeypress = function(e) {
+            var key = e.charCode || e.keyCode || 0;     
+            if (key == 13) {
+                e.preventDefault();
+            }
+        }
+    </script>
+}
+
+<style>
+    .card { border-radius: 20px; }
+    .question-step { animation: fadeIn 0.5s; }
+    @@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    pre { font-size: 1.1rem; border: 1px solid #333; }
+</style>

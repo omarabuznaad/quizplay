@@ -1,0 +1,97 @@
+﻿@model IEnumerable<quizplay3.Models.ApplicationUser>
+
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 1100px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0">
+            <div class="debug-header d-flex justify-content-between align-items-center px-4">
+                <h2 class="mb-0"><i class="fas fa-users me-2"></i>Manage Users</h2>
+                <span class="text-muted small">Only non-admin users are listed</span>
+            </div>
+
+            <div class="debug-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="vertical-align: middle;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4 py-3 text-primary" style="width: 25%;">User Info</th>
+                                <th class="py-3 text-primary" style="width: 35%;">Contact</th>
+                                <th class="py-3 text-primary" style="width: 20%;">Email</th>
+                                <th class="pe-4 py-3 text-center text-primary" style="width: 20%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark fs-5">@user.UserName</div>
+                                        <span class="badge bg-soft-primary text-primary border border-primary-subtle mt-1">
+                                            ID: @user.Id
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="small text-muted">Email: @user.Email</div>
+                                        <div class="small text-muted">Phone: @user.PhoneNumber</div>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-secondary">@user.NormalizedUserName</span>
+                                    </td>
+
+                                    <td class="pe-4 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a asp-action="EditUser" asp-route-id="@user.Id"
+                                               class="btn btn-sm btn-outline-primary shadow-sm" title="Edit User">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+
+                                            <a asp-action="DeleteUser" asp-route-id="@user.Id"
+                                               class="btn btn-sm btn-outline-danger shadow-sm" title="Delete User">
+                                                <i class="fas fa-trash-alt"></i> Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-footer bg-white border-0 py-3 ps-4">
+                <a asp-action="Index" class="text-primary text-decoration-none small fw-bold">
+                    <i class="fas fa-chevron-left me-1"></i> Back to Admin Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1);
+        font-size: 0.75rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+
+    .btn-outline-primary, .btn-outline-danger {
+        border-width: 2px;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+            transform: scale(1.05);
+        }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

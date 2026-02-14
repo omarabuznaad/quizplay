@@ -1,0 +1,86 @@
+﻿@model quizplay3.Models.DebuggingChallenge
+
+@* الحاوية الموحدة للمشروع *@
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 800px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0" style="border-top: 5px solid #dc3545;">
+            @* الهيدر بنفس الستايل لكن بلون أحمر تحذيري *@
+            <div class="debug-header d-flex justify-content-between align-items-center px-4" style="background: linear-gradient(45deg, #dc3545, #b02a37);">
+                <h2 class="mb-0 text-white"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h2>
+                <span class="badge bg-white text-danger fw-bold">ID: #@Model.Id</span>
+            </div>
+
+            <div class="debug-body p-4 text-center">
+                <div class="mb-4">
+                    <div class="display-4 text-danger mb-3">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark">Are you sure?</h3>
+                    <p class="text-muted">You are about to permanently remove this challenge from the system.</p>
+                </div>
+
+                @* تفاصيل السؤال المراد حذفه *@
+                <div class="text-start bg-light p-3 rounded border mb-4">
+                    <div class="mb-2">
+                        <span class="text-primary fw-bold small uppercase">Challenge Title:</span>
+                        <div class="fs-5 text-dark">@Model.Title</div>
+                    </div>
+                    <div>
+                        <span class="text-primary fw-bold small uppercase">Code Snippet:</span>
+                        <pre class="bg-dark text-info p-3 rounded mt-2 mb-0 small" style="max-height: 150px; overflow-y: auto; font-family: 'Consolas', monospace;">@Model.CodeWithErrors</pre>
+                    </div>
+                </div>
+
+                @* أزرار التحكم داخل فورم *@
+                <form asp-action="DeleteDebugging" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex justify-content-center gap-3">
+                        @* زر التراجع *@
+                        <a asp-action="ListDebugging" class="btn btn-outline-secondary px-4 fw-bold">
+                            <i class="fas fa-times me-1"></i> Cancel, Keep it
+                        </a>
+
+                        @* زر الحذف الفعلي *@
+                        <button type="submit" class="btn btn-danger px-4 fw-bold shadow-sm">
+                            <i class="fas fa-trash-alt me-1"></i> Yes, Delete Bug
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            @* فوتر بسيط *@
+            <div class="card-footer bg-white border-0 py-3 text-center">
+                <small class="text-muted">Careful: This operation cannot be undone.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* الحفاظ على هوية التصميم */
+    .trace-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .debug-header {
+        padding: 1.5rem;
+    }
+
+    .btn-danger {
+        transition: all 0.3s ease;
+    }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+    .uppercase {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>

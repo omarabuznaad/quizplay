@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Final Score";
+    int score = ViewBag.FinalScore ?? 0;
+    int totalQuestions = 10;
+    int percentage = (score * 100) / totalQuestions;
+}
+
+@* قمنا بزيادة المسافة العلوية إلى 250px بدلاً من 150px لإنزال البطاقة *@
+<div class="container-fluid result-page" style="padding-top: 250px; padding-bottom: 100px;">
+    <div class="row justify-content-center align-items-start min-vh-100">
+        <div class="col-md-6 col-lg-5 text-center">
+            @* أضفنا mt-5 لزيادة المسافة الإضافية *@
+            <div class="result-card shadow-lg p-5 border-0 mt-5">
+
+                @* أيقونة النتيجة المتحركة *@ 
+
+                <div class="icon-box mb-4">
+                    @if (score >= 8)
+                    {
+                        <div class="medal-gold">🥇</div>
+                        <h2 class="fw-bold text-gradient-gold">Legendary Status!</h2>
+                    }
+                    @* ... باقي الكود كما هو ... *@                    else if (score >= 5)
+                    {
+                        <div class="medal-silver">🥈</div>
+                        <h2 class="fw-bold text-gradient-blue">Great Progress!</h2>
+                    }
+                    else
+                    {
+                        <div class="medal-bronze">🥉</div>
+                        <h2 class="fw-bold text-danger">Keep Pushing!</h2>
+                    }
+                </div>
+
+                @* عرض النتيجة بشكل دائري أو كبير *@
+                <div class="score-circle mb-4">
+                    <h1 class="display-1 fw-bold mb-0">@score</h1>
+                    <p class="text-muted fw-bold mb-0">OUT OF @totalQuestions</p>
+                </div>
+
+                @* شريط التقدم *@
+                <div class="progress-wrapper mb-5">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-bold">Success Rate</span>
+                        <span class="small fw-bold">@percentage%</span>
+                    </div>
+                    <div class="progress rounded-pill shadow-sm" style="height: 15px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated @(score >= 5 ? "bg-success" : "bg-danger")"
+                             role="progressbar"
+                             style="width: @percentage%">
+                        </div>
+                    </div>
+                </div>
+
+                @* أزرار التحكم *@
+                <div class="button-group d-grid gap-3">
+                    <a asp-action="StartGame" class="btn btn-primary btn-lg rounded-pill shadow-sm hover-up">
+                        <i class="fas fa-redo-alt me-2"></i> Play Another Round
+                    </a>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary w-100 rounded-pill py-2">
+                                <i class="fas fa-home"></i> Home
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a asp-action="ReviewAnswers" class="btn btn-outline-info w-100 rounded-pill py-2">
+                                <i class="fas fa-eye"></i> Review Answers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* خلفية الصفحة وتأثيراتها */
+    .result-page {
+        background: radial-gradient(circle at top right, #f8faff, #e9efff);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* البطاقة الرئيسية */
+    .result-card {
+        background: #ffffff;
+        border-radius: 30px;
+        position: relative;
+        animation: cardAppear 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    }
+
+    /* تأثير تدرج النصوص */
+    .text-gradient-gold {
+        background: linear-gradient(45deg, #d4af37, #f9d423);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-blue {
+        background: linear-gradient(45deg, #007bff, #00c6ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* الأيقونات (المداليات) */
+    .medal-gold, .medal-silver, .medal-bronze {
+        font-size: 5rem;
+        animation: bounce 2s infinite;
+    }
+
+    /* عرض النتيجة */
+    .score-circle {
+        background: #fcfdfe;
+        border: 2px dashed #dee2e6;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.02);
+    }
+
+    /* تأثيرات الأزرار */
+    .hover-up:hover {
+        transform: translateY(-3px);
+        transition: 0.3s;
+    }
+
+    /* الأنيميشن */
+    @@keyframes cardAppear {
+        from {
+            opacity: 0;
+            transform: scale(0.9) translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    @@keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    @* إضافة مكتبة Confetti للاحتفال إذا كانت النتيجة ممتازة *@
+    @if (score >= 8)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+        <script>
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        </script>
+    }
+}

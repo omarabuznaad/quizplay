@@ -1,0 +1,158 @@
+﻿@{
+    ViewData["Title"] = "Admin - New Trace Challenge";
+}
+
+<style>
+    /* الحاوية الرئيسية مع دفعها لأسفل الهيدر */
+    .admin-container {
+        padding-top: 150px;
+        padding-bottom: 60px;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .admin-card {
+        background: #ffffff;
+        border-radius: 15px;
+        border: 1px solid #eef2f7;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .admin-card-header {
+        background: #212529; /* لون داكن يوحي بالـ Terminal */
+        color: #39ff14; /* لون أخضر برمجى */
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .admin-card-header h2 {
+            font-size: 1.4rem;
+            margin: 0;
+            font-weight: 600;
+            font-family: 'Cascadia Code', monospace;
+        }
+
+    .admin-card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #f1f5f9;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-control-custom:focus {
+            border-color: #212529;
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(33, 37, 41, 0.1);
+        }
+
+    /* ستايل خاص بمحرر الأكواد */
+    .code-editor-style {
+        font-family: 'Cascadia Code', 'Courier New', monospace;
+        background-color: #1e1e1e; /* خلفية داكنة للمحرر */
+        color: #d4d4d4;
+        resize: vertical;
+        padding: 15px;
+    }
+
+    /* ستايل خاص بالمخرجات المتوقعة */
+    .expected-output-style {
+        font-family: 'Cascadia Code', monospace;
+        background-color: #f0f7ff;
+        color: #0d6efd;
+        border-left: 5px solid #0d6efd;
+    }
+
+    .btn-save-challenge {
+        background: #198754;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 700;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-save-challenge:hover {
+            background: #157347;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.2);
+        }
+
+    .btn-back-custom {
+        background: #6c757d;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .btn-back-custom:hover {
+            background: #5a6268;
+            color: white;
+        }
+</style>
+
+<div class="container admin-container">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <i class="fas fa-terminal"></i>
+            <h2>Add New Trace Challenge</h2>
+        </div>
+
+        <div class="admin-card-body">
+            <form asp-action="AddTraceOutputChallenge" method="post">
+
+                <div class="mb-4">
+                    <label class="form-label" for="Title">Challenge Title</label>
+                    <input type="text" class="form-control-custom" id="Title" name="Title"
+                           placeholder="e.g., Logic Tracing with Nested Loops" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="Code">Code Snippet (C#)</label>
+                    <textarea class="form-control-custom code-editor-style" id="Code" name="Code"
+                              rows="10" placeholder="Write your code here..." required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="ExpectedOutput">Expected Output</label>
+                    <textarea class="form-control-custom expected-output-style" id="ExpectedOutput" name="ExpectedOutput"
+                              rows="4" placeholder="Enter the exact output here..." required></textarea>
+                    <small class="text-muted mt-2 d-block">
+                        <i class="fas fa-lightbulb me-1"></i> Ensure the output matches character-for-character, including spaces.
+                    </small>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 mt-5">
+                    <button type="submit" class="btn-save-challenge">
+                        <i class="fas fa-save me-2"></i>Save Challenge
+                    </button>
+                    <a asp-action="ListTraceOutputChallenge" class="btn-back-custom">
+                        <i class="fas fa-arrow-left me-2"></i>Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

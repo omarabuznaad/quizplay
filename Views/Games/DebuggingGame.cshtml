@@ -1,0 +1,146 @@
+﻿@using quizplay3.Models
+@model List<DebuggingChallenge>
+
+@{
+    ViewData["Title"] = "Bug Squash Challenge";
+}
+
+@* الحاوية مع المسافة العلوية المطلوبة *@
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 800px; margin: auto;">
+
+        <form asp-action="SubmitDebuggingGame" method="post" id="debugForm">
+            @if (Model != null && Model.Count > 0)
+            {
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    @* نظام المراحل: إظهار سؤال واحد فقط في كل مرة *@
+                    <div class="question-step" id="step-@i" style="@(i == 0 ? "" : "display:none;")">
+                        <div class="compact-debug-card shadow-lg border-0 rounded-4 overflow-hidden bg-white">
+                            <div class="debug-header p-4 bg-danger text-white text-center">
+                                <h2 class="mb-0"><i class="fas fa-bug-slash me-2"></i>Bug Squash @(i + 1)/@Model.Count</h2>
+                                <small class="opacity-75">Find the error and rewrite the correct code</small>
+                            </div>
+
+                            <div class="debug-body p-4">
+                                <h5 class="text-primary fw-bold mb-3">@Model[i].Title</h5>
+
+                                @* منطقة عرض الكود المصاب بالخطأ *@
+                                <pre class="code-display-light p-3 bg-light border-start border-danger border-4 rounded-3 mb-4">@Model[i].CodeWithErrors</pre>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-secondary">Your Correction:</label>
+                                    <textarea name="userAnswers[@Model[i].Id]" id="input-@i" rows="6"
+                                      class="form-control editor-textarea font-monospace"
+                                      placeholder="// Paste or type the corrected code here..." required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-white p-4 border-top-0 d-flex justify-content-between">
+                                <span class="text-muted small my-auto">Step @(i + 1) of @Model.Count</span>
+                                @if (i < Model.Count - 1)
+                                {
+                                    <button type="button" class="btn btn-danger px-5 rounded-pill fw-bold shadow-sm" onclick="nextStep(@i)">
+                                        Next Bug <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-success px-5 rounded-pill fw-bold shadow-sm">
+                                        Finish & View Result <i class="fas fa-check-double ms-2"></i>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        function nextStep(currentIndex) {
+            const currentInput = document.getElementById('input-' + currentIndex);
+            if (currentInput.value.trim() === "") {
+                alert("Please provide your fix before moving to the next bug!");
+                return;
+            }
+
+            // إخفاء الحالي وإظهار التالي
+            document.getElementById('step-' + currentIndex).style.display = 'none';
+            const nextIndex = currentIndex + 1;
+            const nextStepDiv = document.getElementById('step-' + nextIndex);
+            if (nextStepDiv) {
+                nextStepDiv.style.display = 'block';
+                document.getElementById('input-' + nextIndex).focus();
+            }
+        }
+
+        // منع إرسال الفورم بالضغط على Enter في منطقة النص
+        document.getElementById('debugForm').onkeypress = function(e) {
+            // نسمح بالـ Enter داخل التكست اريا للكتابة، لكن نمنعه من إرسال الفورم
+            if (e.keyCode == 13 && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        }
+    </script>
+}
+
+<style>
+    .compact-debug-card {
+        border-radius: 20px;
+        transition: transform 0.3s;
+    }
+
+    .code-display-light {
+        font-family: 'Cascadia Code', Consolas, monospace;
+        font-size: 0.9rem;
+        white-space: pre-wrap;
+        position: relative;
+    }
+
+        .code-display-light::after {
+            content: "Buggy Code";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #f8d7da;
+            color: #b02a37;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 0 8px 0 8px;
+            font-weight: bold;
+        }
+
+    .editor-textarea {
+        background: #fafbfc;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        resize: none;
+    }
+
+        .editor-textarea:focus {
+            border-color: #dc3545;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+        }
+
+    .question-step {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,121 @@
+﻿@using quizplay3.Models
+@model List<CodeOrderingSnippet>
+
+@{
+    ViewData["Title"] = "Code Ordering Game";
+}
+
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 800px; margin: auto;">
+
+        <form asp-action="SubmitOrderingGame" method="post" id="orderingForm">
+            @if (Model != null && Model.Count > 0)
+            {
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <div class="question-step" id="step-@i" style="@(i == 0 ? "" : "display:none;")">
+                        <div class="code-order-card shadow-lg border-0 rounded-4 overflow-hidden bg-white">
+                            <div class="code-order-header p-4 bg-primary text-white text-center">
+                                <h2 class="mb-0"><i class="fas fa-sort-amount-down me-2"></i>Challenge @(i + 1) of @Model.Count</h2>
+                                <small class="opacity-75">Drag and drop lines to the correct order</small>
+                            </div>
+
+                            <div class="code-order-body p-4">
+                                <h4 class="code-order-title fw-bold text-dark mb-4">@Model[i].Title</h4>
+
+                                @* قائمة الأسطر القابلة للسحب *@
+                                <ul class="sortable-list list-group mb-4" id="sortable-@i">
+                                    @* بعثرة الأسطر عشوائياً للمستخدم *@
+                                    @foreach (var line in Model[i].Lines.OrderBy(x => Guid.NewGuid()))
+                                    {
+                                        <li class="list-group-item d-flex align-items-center bg-light border-2 mb-2 rounded-3 shadow-sm" style="cursor: grab;">
+                                            <i class="fas fa-grip-vertical me-3 text-primary opacity-50"></i>
+                                            <span class="line-text font-monospace">@line</span>
+                                            @* نستخدم حقل مخفي لتخزين الترتيب الذي يختاره المستخدم *@
+                                            <input type="hidden" name="userAnswers[@Model[i].Id]" value="@line" />
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+
+                            <div class="card-footer bg-white p-4 border-top-0 d-flex justify-content-between">
+                                <span class="text-muted small my-auto">Step @(i + 1)/@Model.Count</span>
+                                @if (i < Model.Count - 1)
+                                {
+                                    <button type="button" class="btn btn-primary px-5 rounded-pill fw-bold" onclick="nextStep(@i)">
+                                        Next Challenge <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-success px-5 rounded-pill fw-bold">
+                                        Finish & View Result <i class="fas fa-check-double ms-2"></i>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        $(function () {
+            // تفعيل ميزة السحب لجميع القوائم
+            $("[id^='sortable-']").sortable({
+                placeholder: "ui-state-highlight",
+                cursor: "grabbing",
+                update: function (event, ui) {
+                    // لا حاجة لتحديث شيء هنا، الحقول المخفية تتحرك مع الأسطر تلقائياً
+                }
+            }).disableSelection();
+        });
+
+        function nextStep(currentIndex) {
+            document.getElementById('step-' + currentIndex).style.display = 'none';
+            const nextIndex = currentIndex + 1;
+            const nextStepDiv = document.getElementById('step-' + nextIndex);
+            if (nextStepDiv) {
+                nextStepDiv.style.display = 'block';
+            }
+        }
+    </script>
+}
+
+<style>
+    .ui-state-highlight {
+        height: 50px;
+        background-color: #e6f0ff !important;
+        border: 2px dashed #0d6efd !important;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .line-text {
+        font-family: 'Cascadia Code', Consolas, monospace;
+        font-size: 0.95rem;
+    }
+
+    .question-step {
+        animation: slideIn 0.4s ease-out;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+</style>

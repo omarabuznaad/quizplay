@@ -1,0 +1,66 @@
+﻿body { /* About section tweaks for QuizPlay */
+    .about-section {
+        padding: 60px 0;
+        background: #ffffff;
+    }
+
+    .section-title h3 {
+        color: #0f1724;
+        font-weight: 700;
+    }
+
+    .section-title p {
+        color: #6b7280;
+        margin-bottom: 18px;
+    }
+
+    .about-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+    }
+
+        .about-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #374151;
+            font-size: 15px;
+        }
+
+        .about-features i {
+            color: #2f80ed;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+    /* .about-content-wrapper .button {
+        background: #2f80ed;
+        color: #fff;
+        padding: 20px 20px !important;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+    } */
+    /* Image responsiveness */
+    .about-image img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+    /* Small screens */
+    @media (max-width:768px) {
+        .about-section {
+            padding: 40px 0;
+        }
+
+        .about-features li {
+            font-size: 14px;
+        }
+
+        .section-title h3 {
+            font-size: 22px;
+        }
+    }
+}

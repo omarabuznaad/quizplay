@@ -1,0 +1,432 @@
+﻿    <!DOCTYPE html>
+    <html class="no-js" lang="">
+
+    <body>
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            You are using an <strong>outdated</strong> browser. Please
+            <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+            your experience and security.
+          </p>
+        <![endif]-->
+        <!-- ========================= preloader start ========================= -->
+        <div class="preloader">
+            <div class="loader">
+                <div class="spinner">
+                    <div class="spinner-container">
+                        <div class="spinner-rotator">
+                            <div class="spinner-left">
+                                <div class="spinner-circle"></div>
+                            </div>
+                            <div class="spinner-right">
+                                <div class="spinner-circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ========================= preloader end ========================= -->
+       
+        <!-- ========================= hero-5 start ========================= -->
+        <section id="home" class="hero-section-wrapper-5">
+        <div class="hero-section hero-style-5 img-bg"
+             style="background-image: url('@Url.Content("~/img/hero/hero-5/hero-bg.svg")')">
+      
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="hero-content-wrapper">
+                            <h2 class="mb-30 wow fadeInUp" data-wow-delay=".2s">Welcome to QuizPlay</h2>
+                            <p class="mb-30 wow fadeInUp" data-wow-delay=".4s">
+                                Test your coding skills: solve programming questions, reorder code, and climb the leaderboard.
+                                Jump into the challenge arena now and prove you’re the top programmer.
+                                .</p>
+                            <a asp-controller="Games" asp-action="StartGame" class="button button-lg radius-50 wow fadeInUp" data-wow-delay=".6s">
+                                Get Started <i class="lni lni-chevron-right"></i>
+                            </a>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-6 align-self-end">
+                        <div class="hero-image wow fadeInUp" data-wow-delay=".5s">
+                            <img src="~/img/hero/hero-5/hero-img.svg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+        <!-- ========================= hero-5 end ========================= -->
+        <!-- ========================= hero-section-wrapper-6 end ========================= -->
+        <!-- ========================= feature style-5 start ========================= -->
+    <section id="feature" class="feature-section feature-style-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
+                    <div class="section-title text-center mb-60">
+                        <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">What QuizPlay Offers</h3>
+                        <p class="wow fadeInUp" data-wow-delay=".4s">
+                            Test your knowledge across multiple categories, compete on leaderboards, and create your own quizzes easily.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+                        <div class="icon">
+                            <i class="lni lni-book"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Quiz Categories</h5>
+                            <p>Choose from multiple categories: Science, History, Math, and more.</p>
+                            <a asp-controller="Quiz" asp-action="Categories" class="text-primary small">Explore Categories</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".4s">
+                        <div class="icon">
+                            <i class="lni lni-alarm"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Timed Quizzes</h5>
+                            <p>Take timed quizzes to measure speed and accuracy.</p>
+                            <a asp-controller="Game" asp-action="Timed" class="text-primary small">Start Timed Quiz</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".6s">
+                        <div class="icon">
+                            <i class="lni lni-trophy"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Leaderboard</h5>
+                            <p>Follow top players and compete to reach the top.</p>
+                            <a asp-controller="Leaderboard" asp-action="Index" class="text-primary small">View Leaderboard</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+                        <div class="icon">
+                            <i class="lni lni-pencil-alt"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Create Quiz</h5>
+                            <p>Create your own quizzes and share them with friends.</p>
+                            <a asp-controller="Quiz" asp-action="Create" class="text-primary small">Create Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".4s">
+                        <div class="icon">
+                            <i class="lni lni-shield"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Secure Play</h5>
+                            <p>Your data and results are protected.</p>
+                            <a asp-controller="Home" asp-action="Privacy" class="text-primary small">Privacy Policy</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature wow fadeInUp" data-wow-delay=".6s">
+                        <div class="icon">
+                            <i class="lni lni-stats-up"></i>
+                            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF" />
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <h5>Progress Tracking</h5>
+                            <p>Track your progress with detailed reports and points.</p>
+                            <a asp-controller="Profile" asp-action="Progress" class="text-primary small">View Progress</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- ========================= feature style-5 end ========================= -->
+        <!-- ========================= about style-4 start ========================= -->
+    <section id="about" class="about-section about-style-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xl-5 col-lg-6">
+                    <div class="about-content-wrapper">
+                        <div class="section-title mb-30">
+                            <h3 class="mb-25 wow fadeInUp" data-wow-delay=".2s">Why QuizPlay?</h3>
+                            <p class="wow fadeInUp" data-wow-delay=".3s">
+                                Learn, compete, and improve — quick quizzes, real-time leaderboards, and personalized progress tracking.
+                            </p>
+                        </div>
+
+                        <ul class="about-features">
+                            <li class="wow fadeInUp" data-wow-delay=".35s">
+                                <i class="lni lni-checkmark-circle"></i>
+                                Short, focused quizzes to sharpen your knowledge.
+                            </li>
+                            <li class="wow fadeInUp" data-wow-delay=".4s">
+                                <i class="lni lni-checkmark-circle"></i>
+                                Timed challenges and instant scoring to measure improvement.
+                            </li>
+                            <li class="wow fadeInUp" data-wow-delay=".45s">
+                                <i class="lni lni-checkmark-circle"></i>
+                                Create and share your own quizzes with friends.
+                            </li>
+                        </ul>
+                       
+                            <a asp-controller="Games" asp-action="StartGame" class="button button-lg radius-10 wow fadeInUp" data-wow-delay=".5s">Start a Quiz</a>
+                    </div>
+                </div>
+
+                <div class="col-xl-7 col-lg-6">
+                    <div class="about-image text-lg-right wow fadeInUp" data-wow-delay=".5s">
+                        <img src="~/img/about/about-4/about-img.svg" alt="QuizPlay overview illustration" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- ========================= about style-4 end ========================= -->
+        <!-- ========================= pricing style-4 start ========================= -->
+        
+        <!-- ========================= pricing style-4 end ========================= -->
+        <!-- ========================= contact-style-3 start ========================= -->
+        <section id="contact" class="contact-section contact-style-3">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-10">
+                        <div class="section-title text-center mb-50">
+                            <h3 class="mb-15">Get in touch</h3>
+                            <p>Stop wasting time and money designing and managing a website that doesn’t get results. Happiness guaranteed!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="contact-form-wrapper">
+                            <form action="" method="">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="single-input">
+                                            <input type="text" id="name" name="name" class="form-input" placeholder="Name">
+                                            <i class="lni lni-user"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="single-input">
+                                            <input type="email" id="email" name="email" class="form-input" placeholder="Email">
+                                            <i class="lni lni-envelope"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="single-input">
+                                            <input type="text" id="number" name="number" class="form-input" placeholder="Number">
+                                            <i class="lni lni-phone"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="single-input">
+                                            <input type="text" id="subject" name="subject" class="form-input" placeholder="Subject">
+                                            <i class="lni lni-text-format"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="single-input">
+                                            <textarea name="message" id="message" class="form-input" placeholder="Message" rows="6"></textarea>
+                                            <i class="lni lni-comments-alt"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-button">
+                                            <button type="submit" class="button"> <i class="lni lni-telegram-original"></i> Submit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="left-wrapper">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-6">
+                                    <div class="single-item">
+                                        <div class="icon">
+                                            <i class="lni lni-phone"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p>0045939863784</p>
+                                            <p>+004389478327</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-6">
+                                    <div class="single-item">
+                                        <div class="icon">
+                                            <i class="lni lni-envelope"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p>yourmail@gmail.com</p>
+                                            <p>admin@yourwebsite.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-6">
+                                    <div class="single-item">
+                                        <div class="icon">
+                                            <i class="lni lni-map-marker"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p>John's House, 13/5 Road, Sidny United State Of America</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div style="padding-top: 7rem;">
+            <hr>
+        </div>
+        </section>
+        <!-- ========================= contact-style-3 end ========================= -->
+    
+        <!-- ========================= footer style-4 start ========================= -->
+        <footer class="footer footer-style-4">
+            <div class="container">
+                <div class="widget-wrapper">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="footer-widget wow fadeInUp" data-wow-delay=".2s">
+                                <div class="logo">
+                                <a href="#0">
+                                    <img src="~/img/logo.png" alt="" style="width: 180px;">
+                                </a>
+                                </div>
+                               
+                                <ul class="socials">
+                                    <li> <a href="#0"> <i class="lni lni-facebook-filled"></i> </a> </li>
+                                    <li> <a href="#0"> <i class="lni lni-twitter-filled"></i> </a> </li>
+                                    <li> <a href="#0"> <i class="lni lni-instagram-filled"></i> </a> </li>
+                                    <li> <a href="#0"> <i class="lni lni-linkedin-original"></i> </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 offset-xl-1 col-lg-2 col-md-6 col-sm-6">
+                            <div class="footer-widget wow fadeInUp" data-wow-delay=".3s">
+                                <h6>Quick Link</h6>
+                                <ul class="links">
+                                    <li> <a href="#0">Home</a> </li>
+                                    <li> <a href="#0">About</a> </li>
+                                    <li> <a href="#0">Service</a> </li>
+                                    <li> <a href="#0">Testimonial</a> </li>
+                                    <li> <a href="#0">Contact</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                            <div class="footer-widget wow fadeInUp" data-wow-delay=".4s">
+                                <h6>Services</h6>
+                                <ul class="links">
+                                    <li> <a href="#0">Web Design</a> </li>
+                                    <li> <a href="#0">Web Development</a> </li>
+                                    <li> <a href="#0">Seo Optimization</a> </li>
+                                    <li> <a href="#0">Blog Writing</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-md-6">
+                            <div class="footer-widget wow fadeInUp" data-wow-delay=".5s">
+                                <h6>Download App</h6>
+                                <ul class="download-app">
+                                    <li>
+                                        <a href="#0">
+                                            <span class="icon"><i class="lni lni-apple"></i></span>
+                                            <span class="text">Download on the <b>App Store</b> </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0">
+                                            <span class="icon"><i class="lni lni-play-store"></i></span>
+                                            <span class="text">GET IT ON <b>Play Store</b> </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </footer>
+        <!-- ========================= footer style-4 end ========================= -->
+        <!-- ========================= scroll-top start ========================= -->
+        <a href="#" class="scroll-top"> <i class="lni lni-chevron-up"></i> </a>
+        <!-- ========================= scroll-top end ========================= -->
+        <!-- ========================= JS here ========================= -->
+        <script src="~/js/"></script>
+        <script src="~/js/tiny-slider.js"></script>
+        <script src="~/js/wow.min.js"></script>
+        <script src="~/js/main.js"></script>
+
+    <script>
+        window.addEventListener('mouseover', initLandbot, { once: true });
+        window.addEventListener('touchstart', initLandbot, { once: true });
+        var myLandbot;
+        function initLandbot() {
+          if (!myLandbot) {
+            var s = document.createElement('script');
+            s.type = "module"
+            s.async = true;
+            s.addEventListener('load', function() {
+              var myLandbot = new Landbot.Livechat({
+                configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3315383-J7JJW6ND445S93U2/index.json',
+              });
+            });
+            s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+          }
+        }
+    </script>
+    </body>
+    </html>
+
+
+
+
+  

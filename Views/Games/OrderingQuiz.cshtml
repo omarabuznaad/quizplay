@@ -1,0 +1,44 @@
+﻿@model List<quizplay3.Models.CodeOrderingSnippet>
+
+<div class="container" style="padding-top: 100px;">
+    <h2 class="text-center mb-4">Code Ordering Challenge (10 Questions)</h2>
+
+    <form asp-action="SubmitOrdering" method="post">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    Question @(i + 1): @Model[i].Title
+                </div>
+                <div class="card-body bg-light">
+                    <ul class="list-group sortable-list" id="list-@Model[i].Id">
+                        @foreach (var line in Model[i].Lines.OrderBy(x => Guid.NewGuid()))
+                        {
+                            <li class="list-group-item cursor-move shadow-sm mb-1" data-line="@line">
+                                <i class="fas fa-bars me-2 text-muted"></i> @line
+                            </li>
+                        }
+                    </ul>
+                    <input type="hidden" name="Answers[@Model[i].Id]" id="input-@Model[i].Id" />
+                </div>
+            </div>
+        }
+        <button type="submit" class="btn btn-primary btn-lg w-100 mb-5 shadow">Finish & Show Result</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script>
+        document.querySelectorAll('.sortable-list').forEach(list => {
+            new Sortable(list, {
+                animation: 150,
+                onEnd: function() {
+                    let order = [];
+                    list.querySelectorAll('li').forEach(li => order.push(li.getAttribute('data-line').trim()));
+                    document.getElementById('input-' + list.id.split('-')[1]).value = order.join('|');
+                }
+            });
+        });
+    </script>
+}

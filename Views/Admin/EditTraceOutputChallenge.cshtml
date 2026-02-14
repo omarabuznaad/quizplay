@@ -1,0 +1,86 @@
+﻿@model quizplay3.Models.TraceOutputChallenge
+
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 850px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0">
+            @* الهيدر بطابع الـ Console المميز *@
+            <div class="debug-header text-center" style="background: linear-gradient(45deg, #0d6efd, #0044cc);">
+                <h2><i class="fas fa-terminal me-2"></i>Edit Trace Challenge</h2>
+                <p class="text-white-50 mb-0">Update the code logic and its final output</p>
+            </div>
+
+            <div class="debug-body p-4 bg-white">
+                <form asp-action="EditTraceOutputChallenge" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    @* حقل العنوان *@
+                    <div class="mb-4">
+                        <label asp-for="Title" class="form-label fw-bold text-primary">
+                            <i class="fas fa-quote-left me-1"></i> Challenge Title
+                        </label>
+                        <input asp-for="Title" class="form-control form-control-lg border-2 shadow-sm"
+                               style="border-radius: 10px; font-size: 1.1rem;" />
+                    </div>
+
+                    @* حقل الكود البرمجي *@
+                    <div class="mb-4">
+                        <label asp-for="Code" class="form-label fw-bold text-primary">
+                            <i class="fas fa-code me-1"></i> Source Code Snippet
+                        </label>
+                        <textarea asp-for="Code" rows="10"
+                                  class="form-control font-monospace bg-dark text-info p-3"
+                                  style="border-radius: 10px; border: none; line-height: 1.6;"
+                                  placeholder="// Write the C# code here..."></textarea>
+                    </div>
+
+                    @* حقل المخرجات المتوقعة *@
+                    <div class="mb-4">
+                        <label asp-for="ExpectedOutput" class="form-label fw-bold text-success">
+                            <i class="fas fa-poll-h me-1"></i> Expected Output (The Result)
+                        </label>
+                        <textarea asp-for="ExpectedOutput" rows="4"
+                                  class="form-control font-monospace border-success border-2 shadow-sm"
+                                  style="border-radius: 10px; background-color: #f8fff9; color: #157347; font-weight: bold;"
+                                  placeholder="What should the console print?"></textarea>
+                    </div>
+
+                    @* أزرار التحكم *@
+                    <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top">
+                        <a asp-action="ListTraceOutputChallenge" class="btn btn-outline-secondary px-4" style="border-radius: 30px;">
+                            <i class="fas fa-chevron-left me-1"></i> Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary px-5 fw-bold shadow-lg"
+                                style="border-radius: 30px; background: #0d6efd;">
+                            <i class="fas fa-save me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* تحسينات الخط البرمجي */
+    .font-monospace {
+        font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+        resize: vertical;
+    }
+
+    /* تأثيرات جمالية عند التركيز */
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 10px rgba(13, 110, 253, 0.2);
+    }
+
+    .bg-dark.text-info:focus {
+        background-color: #1a1a1a !important;
+        color: #0dcaf0 !important;
+    }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

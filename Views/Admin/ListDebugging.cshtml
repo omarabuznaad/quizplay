@@ -1,0 +1,121 @@
+﻿@model IEnumerable<quizplay3.Models.DebuggingChallenge>
+
+@* الحاوية بتنسيق المشروع المعتاد *@
+<div class="container-fluid" style="padding-top: 150px; padding-bottom: 100px; background-color: #f4f7fa; min-height: 100vh;">
+    <div class="max-width-container" style="max-width: 1100px; margin: auto;">
+
+        <div class="trace-card shadow-lg border-0">
+            @* الهيدر بطابع الـ Bug Squash *@
+            <div class="debug-header d-flex justify-content-between align-items-center px-4">
+                <h2 class="mb-0"><i class="fas fa-bug me-2"></i>Debugging Challenges</h2>
+                <a asp-action="AddDebugging" class="btn btn-light btn-sm fw-bold text-primary">
+                    <i class="fas fa-plus-circle me-1"></i> Add New Bug
+                </a>
+            </div>
+
+            <div class="debug-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="vertical-align: middle;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4 py-3 text-primary" style="width: 25%;">Challenge Info</th>
+                                <th class="py-3 text-primary" style="width: 55%;">Code Snippet (With Error)</th>
+                                <th class="pe-4 py-3 text-center text-primary" style="width: 20%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    @* عنوان التحدي *@
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark fs-5">@item.Title</div>
+                                        <span class="badge bg-soft-primary text-primary border border-primary-subtle mt-1">
+                                            Difficulty: Standard
+                                        </span>
+                                    </td>
+
+                                    @* عرض الكود داخل نافذة صغيرة *@
+                                    <td>
+                                        <div class="code-preview-box">
+                                            <pre class="bg-dark text-white p-3 rounded mb-0 small"
+                                                 style="max-height: 150px; overflow-y: auto; font-family: 'Consolas', monospace;">@item.CodeWithErrors</pre>
+                                        </div>
+                                    </td>
+
+                                    @* أزرار التحكم - تم التعديل هنا *@
+                                    <td class="pe-4 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            @* زر التعديل *@
+                                            <a asp-action="EditDebugging" asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary shadow-sm" title="Fix Bug">
+                                                <i class="fas fa-tools"></i> Edit
+                                            </a>
+
+                                            @* تم تغيير الـ Form إلى رابط ينقلك لصفحة تأكيد الحذف *@
+                                            <a asp-action="DeleteDebugging" asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-danger shadow-sm" title="Go to Delete Page">
+                                                <i class="fas fa-trash-alt"></i> Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @* فوتر للعودة *@
+            <div class="card-footer bg-white border-0 py-3 ps-4">
+                <a asp-action="Index" class="text-primary text-decoration-none small fw-bold">
+                    <i class="fas fa-chevron-left me-1"></i> Back to Admin Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* لمسات إضافية خاصة بجدول الـ Debugging */
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1);
+        font-size: 0.75rem;
+    }
+
+    .code-preview-box {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+    }
+
+        .code-preview-box pre::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .code-preview-box pre::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+
+    .btn-outline-primary, .btn-outline-danger {
+        border-width: 2px;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+            transform: scale(1.05);
+        }
+</style>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}
